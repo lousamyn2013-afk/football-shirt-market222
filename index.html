@@ -3794,7 +3794,7 @@ async function publishListingToSupabase(listing){
         const publicRow=normalizePublicListing(rows[0]);
         if(publicRow) publicListingsCache=[publicRow,...publicListingsCache.filter(x=>x.publicListingId!==publicRow.publicListingId)];
         if(rows[0].id && images.length){
-            fetch("https://football-shirt-market.onrender.com/api/ai-image-analysis/new-listing", {
+            fetch("/api/ai-image-analysis/new-listing", {
                 method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({listingId:String(rows[0].id)})
             }).catch(()=>{});
         }
@@ -4795,7 +4795,7 @@ id="exploreGrid"
             setAiSearchStatus("📷 Foto verkleinen en shirts vergelijken…");
             try{
                 const dataUrl = await compressVisualPhoto(file);
-                const response = await fetch("https://football-shirt-market.onrender.com/api/ai-visual-search", {
+                const response = await fetch("/api/ai-visual-search", {
                     method:"POST",
                     headers:{"Content-Type":"application/json"},
                     body:JSON.stringify({imageData:dataUrl})
@@ -4886,7 +4886,7 @@ id="exploreGrid"
         setAiSearchStatus("✦ AI begrijpt je zoekopdracht…");
         if(searchButton){ searchButton.disabled = true; searchButton.style.opacity = ".6"; }
         try{
-            const response = await fetch("https://football-shirt-market.onrender.com/api/ai-search", {
+            const response = await fetch("/api/ai-search", {
                 method: "POST",
                 headers: {"Content-Type":"application/json"},
                 body: JSON.stringify({query: raw})
@@ -4898,7 +4898,7 @@ id="exploreGrid"
             aiSearchQuery = raw;
             // Add appearance-based matches from stored shirt-photo analyses.
             try{
-                const visualResponse = await fetch("https://football-shirt-market.onrender.com/api/ai-visual-search", {
+                const visualResponse = await fetch("/api/ai-visual-search", {
                     method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query:raw})
                 });
                 const visualData = await visualResponse.json().catch(()=>({}));
