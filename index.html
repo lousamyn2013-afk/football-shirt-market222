@@ -3704,8 +3704,8 @@ const shirtsData = [];
 
 const LISTINGS_KEY="fsm_user_listings";
 
-const FSM_SUPABASE_URL="https://torxckrcdelecwioqgyt.supabase.co";
-const FSM_SUPABASE_ANON_KEY="sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir";
+const FSM_SUPABASE_URL="https://aitatfbwnotbdaitltcs.supabase.co";
+const FSM_SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0";
 let publicListingsCache=[];
 let publicListingsLoaded=false;
 
@@ -7316,8 +7316,8 @@ setTimeout(async()=>{
 "use strict";
 const API_BASE = window.FSM_API_BASE || "/api";
 const STORE="fsm_marketplace_v3";
-const FSM_SUPABASE_URL="https://torxckrcdelecwioqgyt.supabase.co";
-const FSM_SUPABASE_KEY="sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir";
+const FSM_SUPABASE_URL="https://aitatfbwnotbdaitltcs.supabase.co";
+const FSM_SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0";
 const fsmAuthState={ready:false,session:null,user:null};
 function clearSupabaseAuth(){
   localStorage.removeItem("fsm_access_token");
@@ -7501,9 +7501,9 @@ async function touchCurrentUserLastSeen(){
     if(!token||!userId)return;
     const lastPush=Number(localStorage.getItem("fsm_last_seen_push")||0);
     if(Date.now()-lastPush<5*60*1000)return;
-    const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
+    const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
       method:"PATCH",
-      headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir",Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
+      headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0",Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
       body:JSON.stringify({last_seen_at:now})
     });
     if(r.ok)localStorage.setItem("fsm_last_seen_push",String(Date.now()));
@@ -7572,9 +7572,9 @@ async function persistLocationParts(parts,userId=demo.user?.id,accessToken=local
   save();
   if(userId&&accessToken){
     try{
-      const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
+      const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
         method:"PATCH",
-        headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir",Authorization:"Bearer "+accessToken,"Content-Type":"application/json","Prefer":"return=minimal"},
+        headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0",Authorization:"Bearer "+accessToken,"Content-Type":"application/json","Prefer":"return=minimal"},
         body:JSON.stringify({location:display})
       });
       if(!r.ok)console.warn("Locatie kon niet in Supabase worden opgeslagen",await r.text().catch(()=>""));
@@ -7693,7 +7693,7 @@ async function fsmLogin(mode="login"){
     try{
       if(reg){
         const locationText=[locationParts.city,locationParts.region,locationParts.country].filter(Boolean).join(", ");
-        const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/auth/v1/signup",{method:"POST",headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir","Content-Type":"application/json"},body:JSON.stringify({email,password,data:{username,location:locationText,location_parts:locationParts}})});
+        const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/auth/v1/signup",{method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0","Content-Type":"application/json"},body:JSON.stringify({email,password,data:{username,location:locationText,location_parts:locationParts}})});
         const d=await r.json();
         if(!r.ok)throw new Error(d.msg||d.error_description||d.message||"Account aanmaken mislukt.");
         if(d.access_token){
@@ -7713,9 +7713,9 @@ async function fsmLogin(mode="login"){
         }
         return;
       }
-      const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir","Content-Type":"application/json"},body:JSON.stringify({email,password})});
+      const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0","Content-Type":"application/json"},body:JSON.stringify({email,password})});
       const d=await r.json();if(!r.ok)throw new Error(d.error_description||d.message||"Inloggen mislukt.");
-      const pr=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(d.user.id)+"&select=id,username,avatar_url,bio,location,verified",{headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir",Authorization:"Bearer "+d.access_token}});
+      const pr=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(d.user.id)+"&select=id,username,avatar_url,bio,location,verified",{headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0",Authorization:"Bearer "+d.access_token}});
       const rows=await pr.json(),profile=rows[0]||{};
       const localUser=readLoggedInUser();
       const currentParts=(localUser&&String(localUser.id||"")===String(d.user.id||""))?getLocationParts(localUser):getLocationParts(profile);
@@ -7948,7 +7948,7 @@ async function saveProfileUsername(){
     const r=await fetch(url,{
       method:"PATCH",
       headers:{
-        apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir",
+        apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0",
         Authorization:"Bearer "+sessionToken,
         "Content-Type":"application/json",
         Prefer:"return=representation"
@@ -8091,9 +8091,9 @@ async function saveProfileBio(){
   const userId=demo.user.id||JSON.parse(localStorage.getItem("fsm_user")||"{}")?.id;
   if(token&&userId){
     try{
-      await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
+      await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?id=eq."+encodeURIComponent(userId),{
         method:"PATCH",
-        headers:{apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir",Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
+        headers:{apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0",Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=minimal"},
         body:JSON.stringify({bio})
       });
     }catch(e){}
@@ -8110,7 +8110,7 @@ async function publicProfile(targetUsername=demo.user.username,tab="items"){
  let person={...(isSelf?demo.user:{username:String(targetUsername||"verkoper")})};
  if(!isSelf){
    try{
-     const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(targetUsername))+"&select=id,username,avatar_url,bio,location,verified,last_seen_at,badges");
+     const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(targetUsername))+"&select=id,username,avatar_url,bio,location,verified,last_seen_at,badges");
      if(r.ok){const rows=await r.json(); if(Array.isArray(rows)&&rows[0]) person={...person,...rows[0]};}
    }catch(e){}
  }
@@ -8591,13 +8591,13 @@ async function hydrateChatSellerMeta(seller,firstItem){
   try{
     let profile=null;
     const token=localStorage.getItem("fsm_access_token");
-    const headers={apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir"};
+    const headers={apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0"};
     if(token)headers.Authorization="Bearer "+token;
-    let r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,location,last_seen_at,badges",{headers});
+    let r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,location,last_seen_at,badges",{headers});
     if(r.ok){
       const rows=await r.json(); profile=Array.isArray(rows)?rows[0]:null;
     }else{
-      r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,location",{headers});
+      r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,location",{headers});
       if(r.ok){const rows=await r.json();profile=Array.isArray(rows)?rows[0]:null;}
     }
     if(profile){
@@ -8782,9 +8782,9 @@ async function product(id){
  </div>`,"browse",true,"product");
  try{
    const token=localStorage.getItem("fsm_access_token");
-   const headers={apikey:"sb_publishable_pCBvbAqfoXqz4UvrcHViFw_GJZxnPir"};
+   const headers={apikey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0"};
    if(token)headers.Authorization="Bearer "+token;
-   const r=await fetch("https://torxckrcdelecwioqgyt.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,badges",{headers});
+   const r=await fetch("https://aitatfbwnotbdaitltcs.supabase.co/rest/v1/profiles?username=eq."+encodeURIComponent(String(seller))+"&select=username,badges",{headers});
    if(r.ok){const rows=await r.json();const profile=Array.isArray(rows)?rows[0]:null;const el=document.getElementById("fsmProductSellerBadges");if(el&&profile)el.innerHTML=earnedBadgesHtml(profile.badges);}
  }catch(e){}
 }

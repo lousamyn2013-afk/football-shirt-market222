@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 3000;
 
 const SUPABASE_URL =
   process.env.SUPABASE_URL ||
-  "https://torxckrcdelecwioqgyt.supabase.co";
+  "https://aitatfbwnotbdaitltcs.supabase.co";
 
 const SUPABASE_KEY =
   process.env.SUPABASE_PUBLISHABLE_KEY ||
