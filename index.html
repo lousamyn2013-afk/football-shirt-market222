@@ -3573,6 +3573,19 @@ class="toast"
 
 <script>
 
+/* Fallback: dit scriptblok draait vóór het blok met de auth-helpers.
+   Zonder deze stub crasht de pagina met "readLoggedInUser is not defined".
+   Het tweede scriptblok vervangt deze functie door de echte implementatie. */
+if (typeof window.readLoggedInUser !== "function") {
+  window.readLoggedInUser = function () {
+    try {
+      return JSON.parse(localStorage.getItem("fsm_user") || "null");
+    } catch (error) {
+      return null;
+    }
+  };
+}
+
 /* ======================================================
    TALEN
 ====================================================== */
