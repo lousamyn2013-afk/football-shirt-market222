@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const session = require("express-session");
 const path = require("path");
@@ -367,6 +369,14 @@ async function getListing(
   client,
   id
 ) {
+  // De frontend kan ids met een voorvoegsel sturen (bv. "p<uuid>" of "u<uuid>").
+  // Strip alles vóór de eigenlijke uuid zodat de database die vindt.
+  const rawId = clean(id);
+  const uuidMatch = rawId.match(
+    /[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}/i
+  );
+  const listingId = uuidMatch ? uuidMatch[0] : rawId;
+
   const {
     data,
     error
@@ -377,7 +387,7 @@ async function getListing(
     )
     .eq(
       "id",
-      clean(id)
+      listingId
     )
     .maybeSingle();
 
