@@ -5,6 +5,8 @@ const session = require("express-session");
 const path = require("path");
 const { createClient } = require("@supabase/supabase-js");
 
+const crypto = require("crypto");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -15,7 +17,9 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
   process.env.SUPABASE_PUBLISHABLE_KEY ||
   process.env.SUPABASE_ANON_KEY ||
-  "";
+  // Publieke anon-key; staat bewust ook in de frontend omdat hij alleen
+  // toegang geeft tot wat Row Level Security publiek toestaat.
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFpdGF0ZmJ3bm90YmRhaXRsdGNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg3MjgsImV4cCI6MjExMjEyNDcyOH0.Rz0uvGaBgQJBN5pDvyqk8_GZMqOUV2TTvcEE6WQI7O0";
 
 const SUPABASE_SERVICE_ROLE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -51,7 +55,7 @@ app.use(
   session({
     secret:
       process.env.SESSION_SECRET ||
-      "change-this-session-secret",
+      crypto.randomBytes(32).toString("hex"),
 
     resave: false,
     saveUninitialized: false,
