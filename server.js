@@ -33,6 +33,19 @@ if (!SUPABASE_KEY) {
   console.warn("WARNING: SUPABASE_PUBLISHABLE_KEY is not set.");
 }
 
+// Niet elke Node-versie heeft een globale WebSocket, maar de Supabase-client
+// maakt er bij het opstarten wel een aan. Zonder deze fallback start de server niet.
+if (typeof globalThis.WebSocket === "undefined") {
+  try {
+    globalThis.WebSocket = require("ws");
+  } catch (error) {
+    console.warn(
+      "Geen WebSocket-implementatie gevonden:",
+      error.message
+    );
+  }
+}
+
 const publicSupabase = createClient(
   SUPABASE_URL,
   SUPABASE_KEY || "sb_publishable_placeholder"
