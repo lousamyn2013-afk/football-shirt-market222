@@ -39,6 +39,11 @@ const dbSupabase = createClient(
   DB_KEY || "sb_publishable_placeholder"
 );
 
+// De app draait achter een HTTPS-proxy (AppJet/Render), dus vertrouw één proxy-hop.
+// Zonder dit werkt de secure sessie-cookie niet.
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+
 app.use(express.json({ limit: "5mb" }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -2674,8 +2679,45 @@ app.post("/api/ai-visual-search", async (req, res) => {
    FRONTEND
 ========================= */
 
-app.use(
-  express.static(__dirname)
+// Alleen de echte frontend-bestanden worden publiek geserveerd.
+// Zo blijven server.js, package.json, .env en de migraties verborgen.
+const PUBLIC_ASSETS = new Map([
+  ["/", { file: "index.html", type: "text/html; charset=utf-8" }],
+  ["/index.html", { file: "index.html", type: "text/html; charset=utf-8" }],
+  ["/styles.css", { file: "styles.css", type: "text/css; charset=utf-8" }],
+  ["/logo.png", { file: "logo.png", type: "image/png" }],
+  ["/hero.webp", { file: "hero.webp", type: "image/webp" }],
+  ["/ontdekken.webp", { file: "ontdekken.webp", type: "image/webp" }]
+]);
+
+app.get(
+  Object.keys(Object.fromEntries(PUBLIC_ASSETS)),
+  (req, res, next) => {
+    const asset = PUBLIC_ASSETS.get(req.path);
+
+    if (!asset) {
+      return next();
+    }
+
+    res.type(asset.type);
+
+    res.set(
+      "Cache-Control",
+      asset.file === "index.html"
+        ? "no-cache"
+        : "public, max-age=86400"
+    );
+
+    res.sendFile(
+      path.join(
+        __dirname,
+        asset.file
+      ),
+      (error) => {
+        if (error) next(error);
+      }
+    );
+  }
 );
 
 app.get(
@@ -2688,6 +2730,9 @@ app.get(
     ) {
       return next();
     }
+
+    res.type("text/html; charset=utf-8");
+    res.set("Cache-Control", "no-cache");
 
     res.sendFile(
       path.join(
