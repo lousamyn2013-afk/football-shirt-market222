@@ -3303,6 +3303,41 @@ footer strong{
   <meta property="og:image" content="https://bolt.new/static/og_default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+
+<style id="mobile-banner-image-restore-2026">
+/* Alleen de volledige bannerafbeeldingen op mobiel herstellen.
+   Zoekbalken, overlays, tekst en overige onderdelen blijven ongemoeid. */
+@media (max-width: 900px) {
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  .hero-image {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+  }
+  .explore-banner {
+    height: auto !important;
+  }
+  .explore-banner > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
