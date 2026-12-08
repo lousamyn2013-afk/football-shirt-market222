@@ -9492,4 +9492,49 @@ p.explore-subtitle > span strong {
   -webkit-text-fill-color: #f2c96d !important;
   text-decoration-color: #f2c96d !important;
 }
+
+/* HERSTEL AFBEELDINGEN OP MOBIEL — gebaseerd op de oudere werkende afbeeldingsinstellingen.
+   Alleen de afbeeldingscontainers van Home en Ontdekken; zoekbalk en overige onderdelen blijven ongemoeid. */
+@media (max-width: 900px) {
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+  }
+  .hero-image {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  .explore-banner {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+  }
+  .explore-banner > img {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+}
 </style>
