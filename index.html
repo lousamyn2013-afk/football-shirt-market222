@@ -9160,6 +9160,49 @@ document.addEventListener("click", function(event){
   .hero-description,.explore-subtitle{ text-shadow:0 1px 8px rgba(0,0,0,.5)!important; }
 }
 </style>
+
+<style id="final-mobile-banner-image-sizing">
+/* Laat Home en Ontdekken op mobiel hun volledige afbeeldingsverhouding behouden.
+   Dit staat bewust na alle bestaande stijlen; zoekbalken blijven onaangeroerd. */
+@media (max-width: 900px) {
+  .hero {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+  .hero > .hero-image {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  .explore-banner {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+  }
+  .explore-banner > img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </body>
 </html>
 <style id="mobile-searchbar-compact-v1">
